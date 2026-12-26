@@ -84,11 +84,15 @@
     <div class="cinema-bar">
       <div class="cinema-title">Báo cáo Tổng kết 2026 · Đoàn Cơ sở Đoàn Tiếp viên</div>
       <div class="cinema-actions">
+        <a class="btn-ghost" href="https://drive.google.com/file/d/1kPZ-GbPtwkxRToj5iaq0r6Zmd4z-YteH/view?usp=sharing" target="_blank" rel="noopener" style="text-decoration:none;">↓ Tải bản gốc Full HD (Drive)</a>
         <button class="btn-gold" type="button" onclick="finishVideoToPortal()">Vào Báo cáo chi tiết →</button>
       </div>
     </div>
     <div class="cinema-stage">
-      <video id="summaryVideo" controls playsinline preload="metadata" src="assets/video/bao-cao-tong-ket-2026.mp4"></video>
+      <video id="summaryVideo" controls playsinline preload="metadata">
+        <source src="assets/video/bao-cao-tong-ket-2026.mp4" type="video/mp4">
+        <source src="https://github.com/qngo4618-bit/vna-youth-2026/releases/download/v1.0/bao-cao-tong-ket-2026.mp4" type="video/mp4">
+      </video>
     </div>
   </div>
 
@@ -123,6 +127,7 @@
         </p>
         <div class="hero-cta-row">
           <button type="button" class="btn-gold" onclick="openSummaryVideo(true)">▶ Xem Clip Tổng kết 2026</button>
+          <a href="https://drive.google.com/file/d/1kPZ-GbPtwkxRToj5iaq0r6Zmd4z-YteH/view?usp=sharing" target="_blank" rel="noopener" class="btn-ghost">↓ Xem &amp; Tải Clip gốc Full HD (Google Drive)</a>
           <a href="#education" class="btn-ghost">Khám phá thành tích →</a>
           <a href="#awards" class="btn-ghost">Bảng vàng Khen thưởng</a>
         </div>
