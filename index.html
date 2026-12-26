@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#061526">
+  <title>Nghi thức Triệu tập & Báo cáo Tổng kết 2026 | Đoàn Cơ sở Đoàn Tiếp viên VNA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- =========================================================
+       PHASE 1: MỞ ĐẦU – NGHI THỨC TRIỆU TẬP TỐI GIẢN
+       ========================================================= -->
+  <section id="gate" aria-label="Nghi thức Triệu tập Ban Chấp hành">
+    <header class="gate-header">
+      <div class="brand-lockup">
+        <div class="brand-logos">
+          <img src="assets/logos/vna.png" alt="Vietnam Airlines">
+          <img src="assets/logos/doan.jpg" alt="Đoàn TNCS Hồ Chí Minh">
+        </div>
+        <div class="brand-text">
+          <h1>Đoàn Tiếp viên · VNA</h1>
+        </div>
+      </div>
+
+      <div class="gate-actions">
+        <div class="progress-pill" aria-live="polite">
+          <strong id="unlockedCount">0</strong> / <span id="totalCount">9</span>
+        </div>
+        <button class="btn-ghost" type="button" onclick="enterPortal()">Báo cáo ↗</button>
+      </div>
+    </header>
+
+    <div class="gate-intro">
+      <h2>Nghi thức <span>Triệu tập</span></h2>
+    </div>
+
+    <div id="summonGrid" class="summon-grid" aria-label="Danh sách chức vụ cần triệu tập"></div>
+
+    <!-- Ultra-minimal Single-Row Luxury Dock -->
+    <div class="console-dock" role="region" aria-label="Bảng điều khiển triệu tập">
+      <div id="transcriptLine" class="console-transcript hidden"></div>
+      <form class="dock-row" onsubmit="event.preventDefault(); manualSummon();">
+        <button id="micBtn" class="mic-btn" type="button" onclick="toggleVoice()" aria-label="Nhấn để đọc tên bằng giọng nói">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="2" width="6" height="12" rx="3"></rect>
+            <path d="M5 10a7 7 0 0 0 14 0"></path>
+            <line x1="12" y1="17" x2="12" y2="22"></line>
+            <line x1="8" y1="22" x2="16" y2="22"></line>
+          </svg>
+        </button>
+        <input id="manualInput" type="text" autocomplete="off" placeholder="Đọc hoặc nhập họ tên…">
+        <button class="btn-gold" type="submit">Triệu tập</button>
+      </form>
+      <div class="dock-bar" aria-hidden="true"><span id="progressFill"></span></div>
+    </div>
+  </section>
+
+  <!-- Minimalist 3D Full-body Reveal Modal (No 360 Spin) -->
+  <div id="revealModal" class="hidden" role="dialog" aria-modal="true" aria-labelledby="revealName" onclick="closeReveal()">
+    <div class="reveal-shell" onclick="event.stopPropagation()">
+      <div class="reveal-stage">
+        <img id="revealImg" class="reveal-figure" src="" alt="">
+      </div>
+      <div class="reveal-meta">
+        <div id="revealIndex" class="reveal-index">01 / 09</div>
+        <h3 id="revealName"></h3>
+        <p id="revealRole" class="reveal-role"></p>
+        <div class="reveal-actions">
+          <button id="revealNextBtn" class="btn-gold" type="button" onclick="closeReveal()">Tiếp tục</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       CINEMA OVERLAY: CLIP BÁO CÁO TỔNG KẾT 2026
+       ========================================================= -->
+  <div id="videoCinema" class="hidden" role="dialog" aria-modal="true" aria-label="Clip Báo cáo Tổng kết 2026">
+    <div class="cinema-bar">
+      <div class="cinema-title">Báo cáo Tổng kết 2026 · Đoàn Cơ sở Đoàn Tiếp viên</div>
+      <div class="cinema-actions">
+        <button class="btn-gold" type="button" onclick="finishVideoToPortal()">Vào Báo cáo chi tiết →</button>
+      </div>
+    </div>
+    <div class="cinema-stage">
+      <video id="summaryVideo" controls playsinline preload="metadata" src="assets/video/bao-cao-tong-ket-2026.mp4"></video>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       PHASE 2: WEB BÁO CÁO TỔNG KẾT NĂM 2026
+       ========================================================= -->
+  <section id="portal" class="hidden" aria-label="Báo cáo Tổng kết năm 2026">
+    <nav class="portal-nav">
+      <a href="#top" class="nav-brand">
+        <img src="assets/logos/vna.png" alt="Vietnam Airlines">
+        <span>ĐOÀN CƠ SỞ ĐOÀN TIẾP VIÊN<small>BÁO CÁO TỔNG KẾT 2026</small></span>
+      </a>
+      <div class="nav-links">
+        <a href="#education">Giáo dục</a>
+        <a href="#volunteer">Tình nguyện</a>
+        <a href="#creative">Sáng tạo & Xung kích</a>
+        <a href="#companion">Đồng hành</a>
+        <a href="#awards">Khen thưởng</a>
+        <a href="#gallery">Thư viện</a>
+        <a href="#committee">BCH</a>
+      </div>
+      <button class="btn-gold" type="button" onclick="backToGate()">↺ Triệu tập lại</button>
+    </nav>
+
+    <header id="top" class="portal-hero">
+      <img class="portal-hero-bg" src="assets/report/hero_1601.jpg" alt="Đoàn Cơ sở Đoàn Tiếp viên với 1.601 đoàn viên">
+      <div class="portal-hero-inner">
+        <span class="doc-badge">Số: 51B-BC/ĐTN · Hà Nội, ngày 08/12/2026 · Đề nghị tặng Giấy khen BCH ĐTN Bộ Tài chính</span>
+        <h1>Báo Cáo Tổng Kết <span>Công Tác Đoàn 2026</span></h1>
+        <p>
+          Đoàn Cơ sở Đoàn Tiếp viên – Đoàn Tổng Công ty Hàng không Việt Nam. Hành trình “Kết nối yêu thương mọi nhà” của 1.601 đoàn viên thanh niên bản lĩnh, sáng tạo, nhân ái và đậm đà bản sắc Bông Sen Vàng.
+        </p>
+        <div class="hero-cta-row">
+          <button type="button" class="btn-gold" onclick="openSummaryVideo(true)">▶ Xem Clip Tổng kết 2026</button>
+          <a href="#education" class="btn-ghost">Khám phá thành tích →</a>
+          <a href="#awards" class="btn-ghost">Bảng vàng Khen thưởng</a>
+        </div>
+      </div>
+    </header>
+
+    <div class="metrics-wrap">
+      <div id="metricsGrid" class="metrics-grid"></div>
+    </div>
+
+    <!-- Chương I: Công tác Giáo dục -->
+    <section id="education" class="report-section">
+      <div class="section-header">
+        <div>
+          <div class="sec-kicker">Chương I · Công tác Giáo dục</div>
+          <h2>Bồi đắp lý tưởng, truyền thống & bản sắc Tiếp viên</h2>
+        </div>
+        <p>Chú trọng giáo dục chính trị tư tưởng, truyền thống cách mạng, đạo đức lối sống, chủ quyền biên giới và văn hóa doanh nghiệp Vietnam Airlines.</p>
+      </div>
+      <div id="educationGrid" class="edu-grid"></div>
+    </section>
+
+    <!-- Chương II: Phong trào Thanh niên Tình nguyện -->
+    <div id="volunteer" class="band-dark">
+      <section class="report-section">
+        <div class="section-header">
+          <div>
+            <div class="sec-kicker">Chương II · Thanh niên Tình nguyện</div>
+            <h2>Kết nối yêu thương mọi nhà</h2>
+          </div>
+          <p>Hơn 160 triệu đồng kinh phí thiện nguyện trực tiếp từ các Chi đoàn Liên đội, lan tỏa yêu thương từ cực Bắc Lũng Cú, Mèo Vạc, Tuyên Quang đến Phan Thiết, Hóc Môn và Đồng Tháp.</p>
+        </div>
+        <div id="volunteerGrid" class="vol-grid"></div>
+      </section>
+    </div>
+
+    <!-- Chương III: Tuổi trẻ Sáng tạo & Xung kích -->
+    <section id="creative" class="report-section">
+      <div class="section-header">
+        <div>
+          <div class="sec-kicker">Chương III · Sáng tạo & Xung kích</div>
+          <h2>Tiên phong công nghệ AI & Sức trẻ xây dựng đơn vị</h2>
+        </div>
+        <p>Đổi mới mạnh mẽ với các giải pháp trí tuệ nhân tạo tại VNA AI Hackathon, truyền thông số và xung kích trong mọi sự kiện trọng điểm của Tổng Công ty.</p>
+      </div>
+      <div id="creativeGrid" class="creative-grid"></div>
+      <div class="shock-box">
+        <h3>Dấu ấn Tuổi trẻ Xung kích & Cộng đồng 2026</h3>
+        <div id="shockGrid" class="shock-grid"></div>
+      </div>
+    </section>
+
+    <!-- Chương IV: Đồng hành cùng Thanh niên -->
+    <section id="companion" class="report-section" style="padding-top: 10px;">
+      <div class="section-header">
+        <div>
+          <div class="sec-kicker">Chương IV · Đồng hành với Thanh niên</div>
+          <h2>Nâng tầm ngoại ngữ, năng khiếu & thể chất</h2>
+        </div>
+        <p>Tạo môi trường rèn luyện chuyên môn, phát triển tài năng ngoại ngữ toàn quốc, thể thao và xây dựng văn hóa làm việc gắn kết.</p>
+      </div>
+      <div id="companionGrid" class="companion-grid"></div>
+    </section>
+
+    <!-- Chương V: Phát triển Đảng & Bảng vàng Khen thưởng -->
+    <section id="awards" class="report-section" style="padding-top: 10px;">
+      <div class="section-header">
+        <div>
+          <div class="sec-kicker">Chương V · Phát triển Đảng & Khen thưởng</div>
+          <h2>Ghi nhận xứng đáng qua 03 năm liên tiếp</h2>
+        </div>
+        <p>Khẳng định vị thế lá cờ đầu của Đoàn Cơ sở Đoàn Tiếp viên trong công tác Đoàn và phong trào thanh niên.</p>
+      </div>
+
+      <div class="awards-layout">
+        <div class="party-card">
+          <div>
+            <span class="pill-tag" style="background: rgba(223,192,108,0.18); color: var(--gold-300);">Công tác Phát triển Đảng 2026</span>
+            <div class="party-num">12</div>
+            <h3 class="serif" style="margin: 0 0 12px; font-size: 24px;">Đoàn viên ưu tú</h3>
+            <p>Được Đoàn Cơ sở Đoàn Tiếp viên giới thiệu tham gia học lớp bồi dưỡng nhận thức về Đảng trong năm 2026, góp phần xây dựng nguồn phát triển Đảng viên chất lượng cho Đảng bộ đơn vị.</p>
+          </div>
+          <div style="font-size: 11px; color: var(--gold-300); letter-spacing: 0.14em; text-transform: uppercase; padding-top: 18px; border-top: 1px solid var(--line-dark);">
+            Đoàn TNCS Hồ Chí Minh · ĐCS ĐTV
+          </div>
+        </div>
+        <div id="awardsList" class="awards-list"></div>
+      </div>
+    </section>
+
+    <!-- Chương VI: Album hình tổng hợp -->
+    <section id="gallery" class="report-section" style="padding-top: 10px;">
+      <div class="section-header">
+        <div>
+          <div class="sec-kicker">Chương VI · Album Hình Tổng Hợp 2026</div>
+          <h2>Trọn bộ khoảnh khắc Đoàn Cơ sở ĐTV</h2>
+        </div>
+        <p id="albumSummaryText">Tổng hợp toàn bộ hình ảnh hoạt động từ Ảnh tiêu biểu và 07 Chi đoàn trực thuộc. Nhấn vào từng ảnh để xem phóng to và duyệt album.</p>
+      </div>
+      <div class="album-controls">
+        <div id="galleryFilters" class="filter-bar" aria-label="Lọc theo đơn vị"></div>
+        <div id="categoryFilters" class="filter-bar filter-bar-sub" aria-label="Lọc theo chủ đề"></div>
+      </div>
+      <div id="galleryGrid" class="gallery-grid"></div>
+      <div id="albumPager" class="album-pager"></div>
+    </section>
+
+    <!-- Chương VII: Ban Chấp hành -->
+    <section id="committee" class="report-section" style="padding-top: 10px;">
+      <div class="section-header">
+        <div>
+          <div class="sec-kicker">Chương VII · Đội ngũ Thủ lĩnh</div>
+          <h2>Ban Chấp hành Đoàn Cơ sở ĐTV</h2>
+        </div>
+        <p>09 cán bộ Đoàn đã hội tụ trong nghi thức triệu tập. Nhấn vào từng thẻ để chiêm ngưỡng lại hình ảnh 3D full-body.</p>
+      </div>
+      <div id="committeeGrid" class="roster-grid"></div>
+    </section>
+
+    <footer class="portal-footer">
+      <div class="footer-grid">
+        <div>
+          <h4>Đoàn Cơ sở Đoàn Tiếp viên · Vietnam Airlines</h4>
+          <p>Báo cáo thành tích đề nghị tặng Giấy khen của BCH Đoàn Thanh niên Bộ Tài chính (Số: 51B-BC/ĐTN, Hà Nội, ngày 08/12/2026). Tổng số: 1.601 đoàn viên thanh niên.</p>
+        </div>
+        <div>
+          <h4>Đơn vị trực thuộc</h4>
+          <p>Chi đoàn LĐTV 1 · LĐTV 2 · LĐTV 3<br>Chi đoàn LĐTV 4 · LĐTV 5 · LĐTV 6<br>Chi đoàn Khối Văn phòng</p>
+        </div>
+        <div>
+          <h4>Giá trị cốt lõi</h4>
+          <p>Xung kích · Sáng tạo · Nhân ái<br>Thanh lịch · Chuyên nghiệp · Bản sắc<br>Kết nối yêu thương mọi nhà</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Đoàn Cơ sở Đoàn Tiếp viên – Đoàn Tổng Công ty Hàng không Việt Nam.</span>
+        <span>Xác nhận của Cấp ủy · Bí thư Đoàn cơ sở</span>
+      </div>
+    </footer>
+  </section>
+
+  <!-- Image Lightbox with Album Navigation -->
+  <div id="lightboxModal" class="overlay-modal hidden" role="dialog" aria-modal="true" onclick="closeLightbox()">
+    <div class="lightbox-box" onclick="event.stopPropagation()">
+      <div class="lightbox-stage">
+        <button id="lbPrev" class="lb-nav lb-prev" type="button" onclick="stepLightbox(-1)" aria-label="Ảnh trước">‹</button>
+        <img id="lightboxImg" src="" alt="">
+        <button id="lbNext" class="lb-nav lb-next" type="button" onclick="stepLightbox(1)" aria-label="Ảnh tiếp theo">›</button>
+      </div>
+      <div id="lightboxMeta" class="lightbox-meta"></div>
+      <div id="lightboxCaption" class="lightbox-caption"></div>
+      <button class="btn-gold" type="button" style="margin-top: 14px;" onclick="closeLightbox()">Đóng ảnh</button>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="album-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
