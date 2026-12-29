@@ -9,6 +9,7 @@ let albumVisibleCount = 24;
 let lightboxList = [];
 let lightboxIdx = -1;
 let revealFromPortal = false;
+let justCompletedAll = false;
 
 function loadRoster() {
   try {
@@ -80,6 +81,13 @@ function renderSummonGrid() {
   document.getElementById('totalCount').textContent = roster.length;
   document.getElementById('progressFill').style.width = `${(doneCount / roster.length) * 100}%`;
 
+  const shortcutBtn = document.getElementById('shortcutClipBtn');
+  if (shortcutBtn) {
+    const allDone = doneCount === roster.length;
+    shortcutBtn.className = allDone ? 'btn-gold' : 'btn-ghost';
+    shortcutBtn.textContent = allDone ? '▶ Chiếu Clip' : '▶ Clip';
+  }
+
   const grid = document.getElementById('summonGrid');
   grid.innerHTML = roster.map(p => {
     if (!p.done) {
@@ -143,11 +151,12 @@ function summonByText(text) {
   }
 
   person.done = true;
+  const allNowDone = roster.every(p => p.done);
   saveRoster();
   renderSummonGrid();
   renderCommittee();
   setTranscript('');
-  openReveal(person.id, false);
+  openReveal(person.id, false, allNowDone);
 }
 
 function manualSummon() {
@@ -161,10 +170,11 @@ function manualSummon() {
   input.value = '';
 }
 
-function openReveal(id, fromPortal) {
+function openReveal(id, fromPortal, completedNow = false) {
   const person = roster.find(p => p.id === id);
   if (!person) return;
   revealFromPortal = !!fromPortal;
+  justCompletedAll = !!completedNow;
 
   const imgEl = document.getElementById('revealImg');
   imgEl.src = person.img3d || person.portrait || '';
@@ -183,7 +193,7 @@ function openReveal(id, fromPortal) {
   const nextBtn = document.getElementById('revealNextBtn');
   if (revealFromPortal) {
     nextBtn.textContent = 'Đóng';
-  } else if (allDone) {
+  } else if (justCompletedAll || allDone) {
     nextBtn.textContent = 'Chiếu Clip Tổng kết 2026 →';
   } else {
     nextBtn.textContent = 'Tiếp tục';
@@ -192,10 +202,12 @@ function openReveal(id, fromPortal) {
   document.getElementById('revealModal').classList.remove('hidden');
 }
 
-function closeReveal() {
+function closeReveal(viaButton = false) {
   document.getElementById('revealModal').classList.add('hidden');
-  if (!revealFromPortal && roster.every(p => p.done)) {
-    openSummaryVideo(false);
+  const shouldLaunchClip = !revealFromPortal && roster.every(p => p.done) && (justCompletedAll || viaButton);
+  justCompletedAll = false;
+  if (shouldLaunchClip) {
+    openSummaryVideo(false, 0, false);
   }
 }
 
@@ -247,10 +259,10 @@ function playCinemaClip(index) {
   }
 
   video.pause();
-  video.innerHTML = `
-    <source src="${esc(clip.localSrc)}" type="video/mp4">
-    <source src="${esc(clip.cdnSrc)}" type="video/mp4">
-  `;
+  const isLocal = location.hostname === 'localhost' || location.hostname === '127.0.0.1' || location.protocol === 'file:';
+  video.innerHTML = isLocal
+    ? `<source src="${esc(clip.localSrc)}" type="video/mp4"><source src="${esc(clip.cdnSrc)}" type="video/mp4">`
+    : `<source src="${esc(clip.cdnSrc)}" type="video/mp4">`;
   video.load();
   video.currentTime = 0;
 
@@ -281,7 +293,12 @@ function stepCinemaClip(delta) {
   playCinemaClip(next);
 }
 
-function openSummaryVideo(fromPortal, startIndex = 0) {
+function openSummaryVideo(fromPortal, startIndex = 0, isShortcut = false) {
+  if (!isShortcut && !roster.every(p => p.done)) {
+    const done = roster.filter(p => p.done).length;
+    showToast(`Cần hoàn tất Nghi thức Triệu tập (${done}/${roster.length}) mới xem được Clip. (Hoặc dùng nút tắt ▶ Clip ở màn hình Triệu tập)`);
+    return;
+  }
   const overlay = document.getElementById('videoCinema');
   if (!overlay) {
     enterPortal();
@@ -392,9 +409,14 @@ function enterPortal() {
 }
 
 function backToGate() {
+  roster = roster.map(p => ({ ...p, done: false }));
+  saveRoster();
+  renderSummonGrid();
+  setTranscript('');
   document.getElementById('portal').classList.add('hidden');
   document.getElementById('gate').classList.remove('hidden');
   window.scrollTo({ top: 0, behavior: 'instant' });
+  showToast('Đã đặt lại Nghi thức Triệu tập (0/9).');
 }
 
 function renderReport() {
@@ -657,6 +679,7 @@ function closeLightbox() {
 }
 
 function showToast(message) {
+  document.querySelectorAll('.toast').forEach(t => t.remove());
   const el = document.createElement('div');
   el.className = 'toast';
   el.textContent = message;

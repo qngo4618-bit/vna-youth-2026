@@ -31,6 +31,7 @@
         <div class="progress-pill" aria-live="polite">
           <strong id="unlockedCount">0</strong> / <span id="totalCount">9</span>
         </div>
+        <button id="shortcutClipBtn" class="btn-ghost" type="button" onclick="openSummaryVideo(false, 0, true)" title="Nút tắt mở nhanh Clip">▶ Clip</button>
         <button class="btn-ghost" type="button" onclick="enterPortal()">Báo cáo ↗</button>
       </div>
     </header>
@@ -71,7 +72,7 @@
         <h3 id="revealName"></h3>
         <p id="revealRole" class="reveal-role"></p>
         <div class="reveal-actions">
-          <button id="revealNextBtn" class="btn-gold" type="button" onclick="closeReveal()">Tiếp tục</button>
+          <button id="revealNextBtn" class="btn-gold" type="button" onclick="closeReveal(true)">Tiếp tục</button>
         </div>
       </div>
     </div>
