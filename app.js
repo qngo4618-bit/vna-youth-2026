@@ -205,15 +205,15 @@ function closeReveal(viaButton = false) {
 const CINEMA_PLAYLIST = [
   {
     title: 'Clip 1/2 · Báo cáo Tổng kết 2026',
-    localSrc: 'assets/video/bao-cao-tong-ket-2026.mp4',
-    cdnSrc: 'https://github.com/qngo4618-bit/vna-youth-2026/releases/download/v1.0/bao-cao-tong-ket-2026.mp4',
-    driveUrl: 'https://drive.google.com/file/d/1kPZ-GbPtwkxRToj5iaq0r6Zmd4z-YteH/view?usp=sharing'
+    localSrc: 'assets/video/bao-cao-tong-ket-2026.mp4?v=2',
+    cdnSrc: 'https://github.com/qngo4618-bit/vna-youth-2026/releases/download/v2.0/bao-cao-tong-ket-2026.mp4',
+    driveUrl: 'https://drive.google.com/file/d/1K5baozwNT3MrfvA3vpj-5nh_485Oa9Y-/view?usp=sharing'
   },
   {
     title: 'Clip 2/2 · Phương hướng Nhiệm vụ',
-    localSrc: 'assets/video/phuong-huong-2027.mp4',
-    cdnSrc: 'https://github.com/qngo4618-bit/vna-youth-2026/releases/download/v1.0/phuong-huong-2027.mp4',
-    driveUrl: 'https://drive.google.com/file/d/1meNgDDDPLmhjQMc8-MtSVYkBKprcKf-U/view?usp=sharing'
+    localSrc: 'assets/video/phuong-huong-2027.mp4?v=2',
+    cdnSrc: 'https://github.com/qngo4618-bit/vna-youth-2026/releases/download/v2.0/phuong-huong-2027.mp4',
+    driveUrl: 'https://drive.google.com/file/d/1abahpMzjTJtTUAa8MutRdZ13i2IAi9Sj/view?usp=sharing'
   }
 ];
 
