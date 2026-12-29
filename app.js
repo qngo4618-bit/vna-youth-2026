@@ -235,6 +235,17 @@ function playCinemaClip(index) {
     if (tab) tab.classList.toggle('active', i === index);
   });
 
+  const prevBtn = document.getElementById('btnPrevClip');
+  const nextBtn = document.getElementById('btnNextClip');
+  const counterEl = document.getElementById('cinemaCounter');
+  if (counterEl) counterEl.textContent = `${index + 1} / ${CINEMA_PLAYLIST.length}`;
+  if (prevBtn) prevBtn.disabled = index === 0;
+  if (nextBtn) {
+    nextBtn.textContent = index + 1 < CINEMA_PLAYLIST.length
+      ? 'Clip tiếp: Phương hướng ›'
+      : 'Hoàn tất · Vào Báo cáo →';
+  }
+
   video.pause();
   video.innerHTML = `
     <source src="${esc(clip.localSrc)}" type="video/mp4">
@@ -258,6 +269,16 @@ function playCinemaClip(index) {
       showToast('Nhấn nút Play trên màn hình video để phát.');
     });
   }
+}
+
+function stepCinemaClip(delta) {
+  const next = activeCinemaIndex + delta;
+  if (next < 0) return;
+  if (next >= CINEMA_PLAYLIST.length) {
+    finishVideoToPortal();
+    return;
+  }
+  playCinemaClip(next);
 }
 
 function openSummaryVideo(fromPortal, startIndex = 0) {

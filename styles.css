@@ -597,19 +597,44 @@ img { display: block; max-width: 100%; }
 .cinema-stage {
   flex: 1;
   min-height: 0;
-  display: grid;
-  place-items: center;
-  padding: clamp(12px, 2.5vw, 28px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: clamp(12px, 2vw, 24px);
 }
 
 .cinema-stage video {
-  width: min(1280px, 100%);
-  max-height: calc(100vh - 108px);
+  width: min(1240px, 100%);
+  max-height: calc(100vh - 168px);
   border-radius: 18px;
   background: #000000;
   border: 1px solid rgba(223, 192, 108, 0.3);
   box-shadow: 0 32px 96px rgba(0, 0, 0, 0.85);
   outline: none;
+}
+
+.cinema-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.cinema-controls button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.cinema-counter {
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  color: var(--gold-300);
+  font-weight: 600;
+  min-width: 48px;
+  text-align: center;
 }
 
 /* =========================================================

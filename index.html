@@ -96,6 +96,11 @@
     </div>
     <div class="cinema-stage">
       <video id="summaryVideo" controls playsinline preload="metadata"></video>
+      <div class="cinema-controls">
+        <button id="btnPrevClip" class="btn-ghost" type="button" onclick="stepCinemaClip(-1)">‹ Clip trước</button>
+        <span id="cinemaCounter" class="cinema-counter">1 / 2</span>
+        <button id="btnNextClip" class="btn-gold" type="button" onclick="stepCinemaClip(1)">Clip tiếp: Phương hướng ›</button>
+      </div>
     </div>
   </div>
 
