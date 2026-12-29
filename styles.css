@@ -1571,9 +1571,22 @@ img { display: block; max-width: 100%; }
   .section-header { flex-direction: column; align-items: flex-start; }
 }
 
-@media (max-width: 560px) {
-  #gate { padding-bottom: 195px; }
-  .summon-grid { grid-template-columns: 1fr; }
+@media (max-width: 640px) {
+  #gate { padding: 14px 14px 140px; }
+  .gate-header { flex-wrap: wrap; gap: 10px; padding-bottom: 14px; }
+  .brand-text h1 { font-size: 11px; letter-spacing: 0.1em; }
+  .gate-actions { gap: 6px; }
+  .progress-pill, .btn-ghost { padding: 7px 11px; font-size: 11px; }
+  .summon-grid { grid-template-columns: 1fr; gap: 11px; }
+  .console-dock { bottom: 12px; width: calc(100% - 20px); }
+  .dock-row input { font-size: 13px; }
+  .dock-row .btn-gold { padding: 10px 14px; font-size: 10px; }
+  .cinema-bar { padding: 10px 14px; gap: 8px; }
+  .cinema-title { display: none; }
+  .cinema-tab { padding: 5px 10px; font-size: 10px; }
+  .cinema-actions .btn-ghost, .cinema-actions .btn-gold { padding: 7px 11px; font-size: 10px; }
+  .cinema-stage { justify-content: flex-start; padding: 16px 12px; }
+  .cinema-stage video { max-height: 46vh; border-radius: 12px; }
   .metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .vol-grid, .creative-grid, .companion-grid, .roster-grid { grid-template-columns: 1fr; }
   .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }

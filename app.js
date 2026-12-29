@@ -695,6 +695,14 @@ document.addEventListener('keydown', (e) => {
   else if (!document.getElementById('revealModal').classList.contains('hidden')) closeReveal();
 });
 
+// Preload 3D character renders silently for instant reveal on summon
+VNA_ROSTER_DEFAULTS.forEach(p => {
+  if (p.img3d) {
+    const img = new Image();
+    img.src = p.img3d;
+  }
+});
+
 // Initialize
 renderSummonGrid();
 renderReport();
