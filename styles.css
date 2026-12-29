@@ -1114,10 +1114,23 @@ img { display: block; max-width: 100%; }
 }
 
 .shock-item {
-  padding: 18px 20px;
-  border-radius: 14px;
+  padding: 16px;
+  border-radius: 16px;
   background: var(--ivory);
   border-left: 3px solid var(--gold-500);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.shock-thumb {
+  width: 112px;
+  height: 86px;
+  flex: none;
+  border-radius: 12px;
+  object-fit: cover;
+  object-position: center 22%;
+  cursor: zoom-in;
 }
 
 .shock-item strong {

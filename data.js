@@ -147,7 +147,7 @@ const EDUCATION_PILLARS = [
   {
     tag: 'Văn hóa doanh nghiệp · Hình ảnh 5 sao',
     title: 'Xây dựng hình ảnh Tiếp viên thanh lịch, bản sắc',
-    image: 'assets/report/edu_nguoicaotuoi.jpg',
+    image: 'assets/report/edu_vanhoa.jpg',
     summary: 'Tuyên truyền sâu rộng về văn hóa doanh nghiệp, văn hóa ứng xử trên không gian mạng, bình đẳng giới và giao lưu văn hóa quốc tế; khẳng định tác phong chuyên nghiệp của tuổi trẻ Vietnam Airlines.',
     highlights: ['Văn hóa doanh nghiệp VNA', 'Ứng xử văn minh & Bình đẳng giới', 'Giao lưu văn hóa quốc tế']
   }
@@ -198,26 +198,30 @@ const CREATIVE_AND_SHOCK = {
     },
     {
       badge: 'Sáng tạo nghệ thuật',
-      title: 'Sáng tác ca khúc về Đoàn TN Vietnam Airlines',
-      image: 'assets/report/cre_hackathon_2.jpg',
-      desc: 'Hưởng ứng phong trào sáng tạo nghệ thuật với các ca khúc về Đoàn Thanh niên Vietnam Airlines cùng nhiều ấn phẩm văn hóa, văn nghệ và truyền thông đặc sắc.'
+      title: 'Sáng tác ca khúc & Biểu diễn văn nghệ Đoàn TN VNA',
+      image: 'assets/report/cre_vannghe.jpg',
+      desc: 'Hưởng ứng phong trào sáng tạo nghệ thuật với các ca khúc về Đoàn Thanh niên Vietnam Airlines cùng nhiều tiết mục văn hóa, văn nghệ và ấn phẩm truyền thông đặc sắc.'
     }
   ],
   shockPoints: [
     {
       label: 'Giọt hồng VNA 2026',
+      image: 'assets/report/shock_giothong.jpg',
       detail: 'Tích cực hiến máu nhân đạo tại khu vực Tân Sơn Nhất và Bồ Đề, lan tỏa nghĩa cử cao đẹp vì cộng đồng.'
     },
     {
-      label: 'Thiện nguyện Bệnh viện',
+      label: 'Thiện nguyện Bệnh viện & Gói bánh chưng',
+      image: 'assets/report/shock_banhchung.jpg',
       detail: 'Gói bánh chưng, phát cơm từ thiện, thăm hỏi và tặng quà bệnh nhi tại BV Bạch Mai, BV ĐH Y Hà Nội và BV Nhi đồng 2.'
     },
     {
       label: 'Ngày hội Gia đình & Vui hội Trăng rằm',
+      image: 'assets/report/shock_giadinh.jpg',
       detail: 'Tổ chức thành công tháng 6 & tháng 9/2026, mang sân chơi và quà tặng đến hơn 300 con em CBNV, tiếp viên ĐTV.'
     },
     {
-      label: 'Xung kích sự kiện lớn & Môi trường',
+      label: 'Trại hè năng động & Xung kích sự kiện lớn',
+      image: 'assets/report/shock_traihe.jpg',
       detail: 'Điều phối, văn nghệ, lễ tân, MC tại Tháng Công nhân 2026, Trại hè năng động, Hội thao, Run for Love; tổng vệ sinh cảnh quan & nghĩa trang liệt sĩ.'
     }
   ]
@@ -242,7 +246,7 @@ const COMPANION_ITEMS = [
     tag: 'Thể chất & Môi trường làm việc',
     stat: 'Kết nối toàn diện',
     title: 'Giải Bóng rổ mùa hè, Pickleball & Hành trình chạm cảm xúc',
-    image: 'assets/report/com_workshop_2.jpg',
+    image: 'assets/report/com_bongro.jpg',
     desc: 'Tổ chức thành công giải “Bóng rổ mùa hè” (09/2026), duy trì Pickleball, Hội thao ĐTV & TCT; đồng hành Ngày hội việc làm, tham quan Hangar, “Chuyến bay màu xanh” và “Hành trình chạm cảm xúc”.'
   }
 ];

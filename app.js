@@ -469,8 +469,11 @@ function renderReport() {
 
   document.getElementById('shockGrid').innerHTML = CREATIVE_AND_SHOCK.shockPoints.map(s => `
     <div class="shock-item">
-      <strong>${esc(s.label)}</strong>
-      <p>${esc(s.detail)}</p>
+      ${s.image ? `<img class="shock-thumb" src="${esc(s.image)}" alt="${esc(s.label)}" loading="lazy" onclick="openLightbox('${esc(s.image)}', '${esc(s.label)}')">` : ''}
+      <div>
+        <strong>${esc(s.label)}</strong>
+        <p>${esc(s.detail)}</p>
+      </div>
     </div>
   `).join('');
 
@@ -593,7 +596,7 @@ function renderGallery() {
       <img src="${esc(item.src)}" alt="${esc(item.title || item.unitLabel)}" loading="lazy">
       <figcaption class="gallery-cap">
         <span>${esc(item.unitLabel)}</span>
-        ${esc(item.category)}
+        ${esc(item.title || item.category)}
       </figcaption>
     </figure>
   `).join('');
