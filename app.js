@@ -1,6 +1,6 @@
 const STORAGE_KEY = 'vna_youth_2026_roster_v1';
 
-let roster = loadRoster();
+let roster = createFreshRoster();
 let recognition = null;
 let isListening = false;
 let activeGalleryUnit = 'all';
@@ -11,25 +11,13 @@ let lightboxIdx = -1;
 let revealFromPortal = false;
 let justCompletedAll = false;
 
-function loadRoster() {
-  try {
-    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
-    if (Array.isArray(saved) && saved.length === VNA_ROSTER_DEFAULTS.length) {
-      return saved.map((item, idx) => ({
-        ...VNA_ROSTER_DEFAULTS[idx],
-        ...item,
-        img3d: (item.img3d && item.img3d.startsWith('data:')) ? item.img3d : VNA_ROSTER_DEFAULTS[idx].img3d,
-        done: !!item.done
-      }));
-    }
-  } catch (e) {}
+function createFreshRoster() {
+  try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
   return VNA_ROSTER_DEFAULTS.map(p => ({ ...p, done: false }));
 }
 
 function saveRoster() {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(roster));
-  } catch (e) {}
+  // Intentionally no persistence: refresh always starts fresh at 0/9
 }
 
 function esc(str) {
@@ -409,14 +397,23 @@ function enterPortal() {
 }
 
 function backToGate() {
-  roster = roster.map(p => ({ ...p, done: false }));
-  saveRoster();
+  const video = document.getElementById('summaryVideo');
+  if (video) video.pause();
+  const cinema = document.getElementById('videoCinema');
+  if (cinema) cinema.classList.add('hidden');
+  const reveal = document.getElementById('revealModal');
+  if (reveal) reveal.classList.add('hidden');
+  const manualInput = document.getElementById('manualInput');
+  if (manualInput) manualInput.value = '';
+
+  justCompletedAll = false;
+  revealFromPortal = false;
+  roster = createFreshRoster();
   renderSummonGrid();
   setTranscript('');
   document.getElementById('portal').classList.add('hidden');
   document.getElementById('gate').classList.remove('hidden');
   window.scrollTo({ top: 0, behavior: 'instant' });
-  showToast('Đã đặt lại Nghi thức Triệu tập (0/9).');
 }
 
 function renderReport() {
