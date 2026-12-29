@@ -52,7 +52,7 @@ const ALBUM_ITEMS = [
     "unitLabel": "Ảnh tiêu biểu ĐCS",
     "cat": "feat",
     "category": "Hoạt động tiêu biểu",
-    "title": "Tặng quà người cao tuổ",
+    "title": "Tặng quà người cao tuổi Trung tâm dưỡng lão Thị Nghè",
     "src": "assets/album/highlight_007.jpg"
   },
   {
@@ -884,7 +884,7 @@ const ALBUM_ITEMS = [
     "unitLabel": "Chi đoàn LĐTV 6",
     "cat": "shock",
     "category": "Tuổi trẻ Xung kích",
-    "title": "Hanh trinh cham cam xuc",
+    "title": "Hành trình chạm cảm xúc",
     "src": "assets/album/ld6_111.jpg"
   },
   {
@@ -892,7 +892,7 @@ const ALBUM_ITEMS = [
     "unitLabel": "Chi đoàn LĐTV 6",
     "cat": "shock",
     "category": "Tuổi trẻ Xung kích",
-    "title": "Hanh trinh cham cam xuc",
+    "title": "Hành trình chạm cảm xúc",
     "src": "assets/album/ld6_112.jpg"
   },
   {
@@ -900,7 +900,7 @@ const ALBUM_ITEMS = [
     "unitLabel": "Chi đoàn LĐTV 6",
     "cat": "shock",
     "category": "Tuổi trẻ Xung kích",
-    "title": "Hanh trinh cham cam xuc",
+    "title": "Hành trình chạm cảm xúc",
     "src": "assets/album/ld6_113.jpg"
   },
   {
@@ -908,7 +908,7 @@ const ALBUM_ITEMS = [
     "unitLabel": "Chi đoàn LĐTV 6",
     "cat": "shock",
     "category": "Tuổi trẻ Xung kích",
-    "title": "Hanh trinh cham cam xuc",
+    "title": "Hành trình chạm cảm xúc",
     "src": "assets/album/ld6_114.jpg"
   },
   {
@@ -916,7 +916,7 @@ const ALBUM_ITEMS = [
     "unitLabel": "Chi đoàn LĐTV 6",
     "cat": "shock",
     "category": "Tuổi trẻ Xung kích",
-    "title": "Hanh trinh cham cam xuc",
+    "title": "Hành trình chạm cảm xúc",
     "src": "assets/album/ld6_115.jpg"
   },
   {
@@ -924,7 +924,7 @@ const ALBUM_ITEMS = [
     "unitLabel": "Chi đoàn LĐTV 6",
     "cat": "shock",
     "category": "Tuổi trẻ Xung kích",
-    "title": "Hanh trinh cham cam xuc",
+    "title": "Hành trình chạm cảm xúc",
     "src": "assets/album/ld6_116.jpg"
   },
   {
@@ -932,7 +932,7 @@ const ALBUM_ITEMS = [
     "unitLabel": "Chi đoàn LĐTV 6",
     "cat": "shock",
     "category": "Tuổi trẻ Xung kích",
-    "title": "Hanh trinh cham cam xuc",
+    "title": "Hành trình chạm cảm xúc",
     "src": "assets/album/ld6_117.jpg"
   },
   {
@@ -940,7 +940,7 @@ const ALBUM_ITEMS = [
     "unitLabel": "Chi đoàn LĐTV 6",
     "cat": "shock",
     "category": "Tuổi trẻ Xung kích",
-    "title": "Hoi thi van hoa doanh nghiep",
+    "title": "Hội thi Văn hóa Doanh nghiệp",
     "src": "assets/album/ld6_118.jpg"
   },
   {
@@ -948,7 +948,7 @@ const ALBUM_ITEMS = [
     "unitLabel": "Chi đoàn LĐTV 6",
     "cat": "shock",
     "category": "Tuổi trẻ Xung kích",
-    "title": "Hoi thi van hoa doanh nghiep",
+    "title": "Hội thi Văn hóa Doanh nghiệp",
     "src": "assets/album/ld6_119.jpg"
   },
   {
@@ -956,7 +956,7 @@ const ALBUM_ITEMS = [
     "unitLabel": "Chi đoàn LĐTV 6",
     "cat": "shock",
     "category": "Tuổi trẻ Xung kích",
-    "title": "Hoi thi van hoa doanh nghiep",
+    "title": "Hội thi Văn hóa Doanh nghiệp",
     "src": "assets/album/ld6_120.jpg"
   },
   {
@@ -1036,7 +1036,7 @@ const ALBUM_ITEMS = [
     "unitLabel": "Chi đoàn LĐTV 6",
     "cat": "shock",
     "category": "Tuổi trẻ Xung kích",
-    "title": "Rồng cây, Tổng vệ sinh ĐTV Lđ6",
+    "title": "Trồng cây, Tổng vệ sinh ĐTV",
     "src": "assets/album/ld6_130.jpg"
   },
   {
@@ -1044,7 +1044,7 @@ const ALBUM_ITEMS = [
     "unitLabel": "Chi đoàn LĐTV 6",
     "cat": "shock",
     "category": "Tuổi trẻ Xung kích",
-    "title": "Rồng cây, Tổng vệ sinh ĐTV Lđ6",
+    "title": "Trồng cây, Tổng vệ sinh ĐTV",
     "src": "assets/album/ld6_131.jpg"
   },
   {
@@ -1052,7 +1052,7 @@ const ALBUM_ITEMS = [
     "unitLabel": "Chi đoàn LĐTV 6",
     "cat": "shock",
     "category": "Tuổi trẻ Xung kích",
-    "title": "Rồng cây, Tổng vệ sinh ĐTV Lđ6",
+    "title": "Trồng cây, Tổng vệ sinh ĐTV",
     "src": "assets/album/ld6_132.jpg"
   },
   {
@@ -1092,7 +1092,7 @@ const ALBUM_ITEMS = [
     "unitLabel": "Chi đoàn LĐTV 6",
     "cat": "shock",
     "category": "Tuổi trẻ Xung kích",
-    "title": "ĐTN LĐ6 chụp ảnh chào mừng ngày Quốc khánh 2/",
+    "title": "ĐTN LĐ6 chụp ảnh chào mừng ngày Quốc khánh 2/9",
     "src": "assets/album/ld6_137.jpg"
   },
   {
@@ -1108,7 +1108,7 @@ const ALBUM_ITEMS = [
     "unitLabel": "Chi đoàn Khối Văn phòng",
     "cat": "shock",
     "category": "Tuổi trẻ Xung kích",
-    "title": "Temp/image/AF648CFA-B93A-408D-A92C-62D3E4A15AAA",
+    "title": "Chi đoàn Khối Văn phòng · Tuổi trẻ Xung kích",
     "src": "assets/album/vp_139.jpg"
   },
   {
