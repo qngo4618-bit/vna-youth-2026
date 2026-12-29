@@ -78,21 +78,24 @@
   </div>
 
   <!-- =========================================================
-       CINEMA OVERLAY: CLIP BÁO CÁO TỔNG KẾT 2026
+       CINEMA OVERLAY: PLAYLIST CLIP TỔNG KẾT & PHƯƠNG HƯỚNG
        ========================================================= -->
-  <div id="videoCinema" class="hidden" role="dialog" aria-modal="true" aria-label="Clip Báo cáo Tổng kết 2026">
+  <div id="videoCinema" class="hidden" role="dialog" aria-modal="true" aria-label="Trình chiếu Clip Tổng kết và Phương hướng">
     <div class="cinema-bar">
-      <div class="cinema-title">Báo cáo Tổng kết 2026 · Đoàn Cơ sở Đoàn Tiếp viên</div>
+      <div class="cinema-left">
+        <div id="cinemaTitle" class="cinema-title">Clip 1/2 · Báo cáo Tổng kết 2026</div>
+        <div class="cinema-tabs" role="tablist">
+          <button id="tabClip0" class="cinema-tab active" type="button" onclick="playCinemaClip(0)">1. Báo cáo Tổng kết</button>
+          <button id="tabClip1" class="cinema-tab" type="button" onclick="playCinemaClip(1)">2. Phương hướng</button>
+        </div>
+      </div>
       <div class="cinema-actions">
-        <a class="btn-ghost" href="https://drive.google.com/file/d/1kPZ-GbPtwkxRToj5iaq0r6Zmd4z-YteH/view?usp=sharing" target="_blank" rel="noopener" style="text-decoration:none;">↓ Tải bản gốc Full HD (Drive)</a>
+        <a id="cinemaDriveLink" class="btn-ghost" href="https://drive.google.com/file/d/1kPZ-GbPtwkxRToj5iaq0r6Zmd4z-YteH/view?usp=sharing" target="_blank" rel="noopener" style="text-decoration:none;">↓ Tải bản gốc (Drive)</a>
         <button class="btn-gold" type="button" onclick="finishVideoToPortal()">Vào Báo cáo chi tiết →</button>
       </div>
     </div>
     <div class="cinema-stage">
-      <video id="summaryVideo" controls playsinline preload="metadata">
-        <source src="assets/video/bao-cao-tong-ket-2026.mp4" type="video/mp4">
-        <source src="https://github.com/qngo4618-bit/vna-youth-2026/releases/download/v1.0/bao-cao-tong-ket-2026.mp4" type="video/mp4">
-      </video>
+      <video id="summaryVideo" controls playsinline preload="metadata"></video>
     </div>
   </div>
 
@@ -126,10 +129,10 @@
           Đoàn Cơ sở Đoàn Tiếp viên – Đoàn Tổng Công ty Hàng không Việt Nam. Hành trình “Kết nối yêu thương mọi nhà” của 1.601 đoàn viên thanh niên bản lĩnh, sáng tạo, nhân ái và đậm đà bản sắc Bông Sen Vàng.
         </p>
         <div class="hero-cta-row">
-          <button type="button" class="btn-gold" onclick="openSummaryVideo(true)">▶ Xem Clip Tổng kết 2026</button>
-          <a href="https://drive.google.com/file/d/1kPZ-GbPtwkxRToj5iaq0r6Zmd4z-YteH/view?usp=sharing" target="_blank" rel="noopener" class="btn-ghost">↓ Xem &amp; Tải Clip gốc Full HD (Google Drive)</a>
-          <a href="#education" class="btn-ghost">Khám phá thành tích →</a>
-          <a href="#awards" class="btn-ghost">Bảng vàng Khen thưởng</a>
+          <button type="button" class="btn-gold" onclick="openSummaryVideo(true, 0)">▶ Xem Clip Tổng kết 2026</button>
+          <button type="button" class="btn-gold" onclick="openSummaryVideo(true, 1)">▶ Xem Clip Phương hướng</button>
+          <a href="https://drive.google.com/file/d/1kPZ-GbPtwkxRToj5iaq0r6Zmd4z-YteH/view?usp=sharing" target="_blank" rel="noopener" class="btn-ghost">↓ Clip Báo cáo (Drive)</a>
+          <a href="https://drive.google.com/file/d/1meNgDDDPLmhjQMc8-MtSVYkBKprcKf-U/view?usp=sharing" target="_blank" rel="noopener" class="btn-ghost">↓ Clip Phương hướng (Drive)</a>
         </div>
       </div>
     </header>

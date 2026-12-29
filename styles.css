@@ -542,18 +542,56 @@ img { display: block; max-width: 100%; }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  padding: 16px clamp(18px, 4vw, 40px);
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 14px clamp(16px, 4vw, 40px);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   background: rgba(4, 14, 26, 0.94);
 }
 
+.cinema-left {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
 .cinema-title {
   font-size: 12px;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--gold-300);
   font-weight: 600;
+}
+
+.cinema-tabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cinema-tab {
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.05);
+  color: #cfe0ef;
+  border-radius: 999px;
+  padding: 6px 13px;
+  font-size: 11px;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.cinema-tab.active, .cinema-tab:hover {
+  background: rgba(223, 192, 108, 0.2);
+  border-color: var(--gold-400);
+  color: var(--gold-300);
+}
+
+.cinema-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 
 .cinema-stage {

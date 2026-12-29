@@ -200,25 +200,75 @@ function closeReveal() {
 }
 
 /* =========================================================
-   CINEMA VIDEO: CLIP BÁO CÁO TỔNG KẾT 2026
+   CINEMA VIDEO PLAYLIST: CLIP BÁO CÁO -> CLIP PHƯƠNG HƯỚNG
    ========================================================= */
-function openSummaryVideo(fromPortal) {
-  const overlay = document.getElementById('videoCinema');
+const CINEMA_PLAYLIST = [
+  {
+    title: 'Clip 1/2 · Báo cáo Tổng kết 2026',
+    localSrc: 'assets/video/bao-cao-tong-ket-2026.mp4',
+    cdnSrc: 'https://github.com/qngo4618-bit/vna-youth-2026/releases/download/v1.0/bao-cao-tong-ket-2026.mp4',
+    driveUrl: 'https://drive.google.com/file/d/1kPZ-GbPtwkxRToj5iaq0r6Zmd4z-YteH/view?usp=sharing'
+  },
+  {
+    title: 'Clip 2/2 · Phương hướng Nhiệm vụ',
+    localSrc: 'assets/video/phuong-huong-2027.mp4',
+    cdnSrc: 'https://github.com/qngo4618-bit/vna-youth-2026/releases/download/v1.0/phuong-huong-2027.mp4',
+    driveUrl: 'https://drive.google.com/file/d/1meNgDDDPLmhjQMc8-MtSVYkBKprcKf-U/view?usp=sharing'
+  }
+];
+
+let activeCinemaIndex = 0;
+
+function playCinemaClip(index) {
   const video = document.getElementById('summaryVideo');
-  if (!overlay || !video) {
+  const titleEl = document.getElementById('cinemaTitle');
+  const driveEl = document.getElementById('cinemaDriveLink');
+  const clip = CINEMA_PLAYLIST[index];
+  if (!video || !clip) return;
+
+  activeCinemaIndex = index;
+  if (titleEl) titleEl.textContent = clip.title;
+  if (driveEl) driveEl.href = clip.driveUrl;
+
+  CINEMA_PLAYLIST.forEach((_, i) => {
+    const tab = document.getElementById(`tabClip${i}`);
+    if (tab) tab.classList.toggle('active', i === index);
+  });
+
+  video.pause();
+  video.innerHTML = `
+    <source src="${esc(clip.localSrc)}" type="video/mp4">
+    <source src="${esc(clip.cdnSrc)}" type="video/mp4">
+  `;
+  video.load();
+  video.currentTime = 0;
+
+  video.onended = () => {
+    if (activeCinemaIndex + 1 < CINEMA_PLAYLIST.length) {
+      showToast('Chuyển tiếp sang Clip Phương hướng…');
+      playCinemaClip(activeCinemaIndex + 1);
+    } else {
+      finishVideoToPortal();
+    }
+  };
+
+  const playPromise = video.play();
+  if (playPromise && typeof playPromise.catch === 'function') {
+    playPromise.catch(() => {
+      showToast('Nhấn nút Play trên màn hình video để phát.');
+    });
+  }
+}
+
+function openSummaryVideo(fromPortal, startIndex = 0) {
+  const overlay = document.getElementById('videoCinema');
+  if (!overlay) {
     enterPortal();
     return;
   }
   overlay.dataset.fromPortal = fromPortal ? '1' : '0';
   overlay.classList.remove('hidden');
-  video.currentTime = 0;
-  video.onended = () => finishVideoToPortal();
-  const playPromise = video.play();
-  if (playPromise && typeof playPromise.catch === 'function') {
-    playPromise.catch(() => {
-      showToast('Nhấn nút Play trên màn hình video để phát Clip Tổng kết.');
-    });
-  }
+  playCinemaClip(startIndex);
 }
 
 function finishVideoToPortal() {
